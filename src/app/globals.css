@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --motion-fast: 180ms;
+  --motion-normal: 300ms;
+  --motion-slow: 500ms;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.page-enter {
+  animation: page-enter var(--motion-slow) ease-out both;
+}
+
+.card-enter {
+  animation: card-enter var(--motion-normal) ease-out both;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .card-enter {
+    animation: none;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-duration: 0ms;
+  }
+}
